@@ -1,0 +1,60 @@
+{
+  "agent_name": "Team Chat Agent",
+  "agent_id": "699d9085fac5cb3053a89be4",
+  "description": "Handles all messaging operations \u2014 lists available Slack channels, fetches conversation history for selected channels, and posts new messages to Slack channels on behalf of the user",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "type": "string",
+    "result": {
+      "channels": [
+        {
+          "id": "string",
+          "name": "string",
+          "topic": "string",
+          "member_count": "number"
+        }
+      ],
+      "messages": [
+        {
+          "user": "string",
+          "text": "string",
+          "timestamp": "string",
+          "avatar": "string"
+        }
+      ],
+      "confirmation": {
+        "success": "boolean",
+        "channel": "string",
+        "message_text": "string"
+      }
+    }
+  },
+  "example_response": {
+    "type": "The type of operation response",
+    "result": {
+      "channels": [
+        {
+          "id": "Slack channel ID",
+          "name": "Channel name",
+          "topic": "Channel topic or purpose",
+          "member_count": 0
+        }
+      ],
+      "messages": [
+        {
+          "user": "Username or display name of sender",
+          "text": "Message content",
+          "timestamp": "Message timestamp",
+          "avatar": "URL of user avatar"
+        }
+      ],
+      "confirmation": {
+        "success": false,
+        "channel": "Channel where message was posted",
+        "message_text": "The text that was sent"
+      }
+    }
+  }
+}
